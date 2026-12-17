@@ -5,4 +5,5 @@
 /.hugo_build.lock
 /.hugo_cache/
 /output/
+/writing/
 /.playwright-cli/

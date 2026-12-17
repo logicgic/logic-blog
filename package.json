@@ -6,13 +6,16 @@
   },
   "scripts": {
     "dev": "node scripts/site.mjs dev",
+    "setup:obsidian": "node scripts/setup.mjs",
+    "post": "node scripts/publish.mjs",
     "build": "node scripts/site.mjs build",
     "preview": "node scripts/site.mjs preview"
   },
   "devDependencies": {
     "hugo-extended": "0.172.2",
     "pagefind": "1.6.0",
-    "sirv": "3.0.2"
+    "sirv": "3.0.2",
+    "yaml": "^2.9.1"
   },
   "allowScripts": {
     "hugo-extended": true

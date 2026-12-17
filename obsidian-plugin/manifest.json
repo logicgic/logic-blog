@@ -1,0 +1,9 @@
+{
+  "id": "logic-blog-publish",
+  "name": "Logic Blog",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.7",
+  "description": "从 writing 笔记库发布当前笔记到 Logic Blog。",
+  "author": "logic",
+  "isDesktopOnly": true
+}

@@ -25,9 +25,12 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
-      - run: npm run build
+      - name: Build articles and refresh Pagefind
+        run: npm run build
         env:
           HUGO_BASEURL: ${{ steps.pages.outputs.base_url }}/
+      - name: Verify published articles before deployment
+        run: node scripts/verify.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
