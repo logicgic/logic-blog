@@ -1,0 +1,14 @@
+baseURL = "http://localhost:1313/"
+title = "logic"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+timeZone = "Asia/Shanghai"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+[params]
+school = "gduf"
+github = "https://github.com/logicgic"
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+[markup.highlight]
+noClasses = false

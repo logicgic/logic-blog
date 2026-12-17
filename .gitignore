@@ -1,0 +1,8 @@
+/node_modules/
+/public/
+/.local-site/
+/resources/_gen/
+/.hugo_build.lock
+/.hugo_cache/
+/output/
+/.playwright-cli/

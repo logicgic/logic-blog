@@ -1,0 +1,78 @@
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ $current := . }}
+{{ if not .IsPage }}{{ with index .RegularPagesRecursive.ByDate.Reverse 0 }}{{ $current = . }}{{ end }}{{ end }}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="{{ "book.svg" | relURL }}" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if $current.IsPage }}{{ $current.Title }} · {{ end }}{{ site.Title }}</title>
+{{ if $current.IsPage }}<link rel="canonical" href="{{ $current.Permalink }}">{{ end }}
+<script>
+try {
+  if (localStorage.getItem("theme") === "brown") document.documentElement.dataset.theme = "brown";
+  const width = Number(localStorage.getItem("sidebarWidth"));
+  if (width) document.documentElement.style.setProperty("--width", width+"px");
+} catch {}
+</script>
+{{ with resources.Get "style.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ range slice "reader.js" "search.js" }}{{ with resources.Get . | fingerprint }}<script type="module" src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}
+</head>
+<body data-base="{{ site.Home.RelPermalink }}" data-has-posts="{{ if $posts }}true{{ else }}false{{ end }}">
+<aside id="sidebar" aria-label="博客目录">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "icon.html" "book" }}{{ site.Title }}</a>
+  {{ range $i, $group := sort ($posts.GroupBy "Parent") "Key.Weight" }}
+    {{ $n := add $i 1 }}
+    <details open class="group">
+      <summary>{{ $n }}. {{ if eq .Key.RelPermalink ("posts/" | relURL) }}博客{{ else }}{{ .Key.Title }}{{ end }}</summary>
+      {{ range $j, $p := .Pages.ByDate.Reverse }}
+        {{ $active := eq $p.RelPermalink $current.RelPermalink }}
+        <div class="entry">
+          <a href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ $n }}.{{ add $j 1 }}. {{ .Title }}</a>
+          {{ if and $active .Fragments.Headings }}
+            {{ .TableOfContents }}
+          {{ end }}
+        </div>
+      {{ end }}
+    </details>
+  {{ end }}
+</aside>
+<div id="split" role="separator" aria-label="调整目录宽度" aria-orientation="vertical" tabindex="0"></div>
+<div id="shade"></div>
+<div class="reader">
+<header>
+  <div class="tools">
+    <button id="menu" aria-label="切换目录" aria-controls="sidebar">{{ partial "icon.html" "menu" }}</button>
+    <details id="themes">
+      <summary aria-label="切换主题" title="切换主题">{{ partial "icon.html" "brush" }}</summary>
+      <div><button data-color="blue">蓝灰</button><button data-color="brown">黑棕</button></div>
+    </details>
+    <button id="search-toggle" aria-label="搜索文章" title="搜索文章 (Ctrl + K)">{{ partial "icon.html" "search" }}</button>
+  </div>
+  <a class="title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}的blog</a>
+  <a class="github" href="{{ site.Params.github }}" aria-label="GitHub" target="_blank" rel="noopener">{{ partial "icon.html" "github" }}</a>
+</header>
+<main>
+{{ if $current.IsPage }}
+  <article {{ if .IsPage }}data-pagefind-body{{ else }}data-pagefind-ignore{{ end }}>
+    <h1>{{ $current.Title }}</h1>
+    <time data-pagefind-ignore>{{ $current.Date.Format "2006-01-02" }}</time>
+    {{ $current.Content }}
+  </article>
+  <nav class="pager">
+    {{ with $posts.Prev $current }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with $posts.Next $current }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+{{ else }}
+  <p>暂无文章</p>
+{{ end }}
+</main>
+</div>
+<dialog id="search-dialog" aria-label="全文搜索">
+  <div class="query">{{ partial "icon.html" "search" }}<input id="search-input" type="search" placeholder="搜索博客全文…" aria-label="搜索博客全文" autofocus><button id="search-close" aria-label="关闭搜索">Esc</button></div>
+  <div id="search-status" role="status"></div>
+  <div id="search-results"></div>
+</dialog>
+</body>
+</html>
