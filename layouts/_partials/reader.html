@@ -22,20 +22,24 @@ try {
 <body data-base="{{ site.Home.RelPermalink }}" data-has-posts="{{ if $posts }}true{{ else }}false{{ end }}">
 <aside id="sidebar" aria-label="博客目录">
   <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "icon.html" "book" }}{{ site.Title }}</a>
-  {{ range $i, $group := sort ($posts.GroupBy "Parent") "Key.Weight" }}
-    {{ $n := add $i 1 }}
+  {{ $n := 0 }}
+  {{ range sort ($posts.GroupBy "Parent") "Key.Weight" }}
+    {{ $root := eq .Key.RelPermalink ("posts/" | relURL) }}
+    {{ if not $root }}
+    {{ $n = add $n 1 }}
     <details open class="group">
-      <summary>{{ $n }}. {{ if eq .Key.RelPermalink ("posts/" | relURL) }}博客{{ else }}{{ .Key.Title }}{{ end }}</summary>
+      <summary>{{ $n }}. {{ .Key.Title }}</summary>
+    {{ end }}
       {{ range $j, $p := .Pages.ByDate.Reverse }}
         {{ $active := eq $p.RelPermalink $current.RelPermalink }}
         <div class="entry">
-          <a href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ $n }}.{{ add $j 1 }}. {{ .Title }}</a>
+          <a href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ if not $root }}{{ $n }}.{{ add $j 1 }}. {{ end }}{{ .Title }}</a>
           {{ if and $active .Fragments.Headings }}
             {{ .TableOfContents }}
           {{ end }}
         </div>
       {{ end }}
-    </details>
+    {{ if not $root }}</details>{{ end }}
   {{ end }}
 </aside>
 <div id="split" role="separator" aria-label="调整目录宽度" aria-orientation="vertical" tabindex="0"></div>
