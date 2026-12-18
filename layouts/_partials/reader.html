@@ -11,7 +11,8 @@
 {{ if $current.IsPage }}<link rel="canonical" href="{{ $current.Permalink }}">{{ end }}
 <script>
 try {
-  if (localStorage.getItem("theme") === "brown") document.documentElement.dataset.theme = "brown";
+  const theme = localStorage.getItem("theme");
+  if (["blue", "brown", "light"].includes(theme)) document.documentElement.dataset.theme = theme;
   const width = Number(localStorage.getItem("sidebarWidth"));
   if (width) document.documentElement.style.setProperty("--width", width+"px");
 } catch {}
@@ -48,7 +49,11 @@ try {
     <button id="menu" aria-label="切换目录" aria-controls="sidebar">{{ partial "icon.html" "menu" }}</button>
     <details id="themes">
       <summary aria-label="切换主题" title="切换主题">{{ partial "icon.html" "brush" }}</summary>
-      <div><button data-color="blue">蓝灰</button><button data-color="brown">黑棕</button></div>
+      <div>
+        <button data-color="blue">蓝灰</button>
+        <button data-color="brown">黑棕</button>
+        <button data-color="light">松青白</button>
+      </div>
     </details>
     <button id="search-toggle" aria-label="搜索文章" title="搜索文章 (Ctrl + K)">{{ partial "icon.html" "search" }}</button>
   </div>

@@ -45,9 +45,17 @@ document.addEventListener("keydown", event => {
 document.addEventListener("click", event => {
   if (!themes.contains(event.target)) themes.open = false;
 });
-for (const option of themes.querySelectorAll("button")) {
+const themeOptions = themes.querySelectorAll("button");
+function markTheme() {
+  for (const option of themeOptions) {
+    option.setAttribute("aria-pressed", option.dataset.color === (root.dataset.theme || "blue"));
+  }
+}
+markTheme();
+for (const option of themeOptions) {
   option.onclick = () => {
     root.dataset.theme = option.dataset.color;
+    markTheme();
     save("theme", root.dataset.theme);
     themes.open = false;
     themes.querySelector("summary").focus();

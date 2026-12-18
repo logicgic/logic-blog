@@ -11,6 +11,14 @@
   --accent:#c4956a; --code:#202020; --line:#493d33;
   --string:#d4c589; --keyword:#ee9b78; --value:#ddbb98;
 }
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#ffffff; --panel:#f2f6f5; --text:#243330; --muted:#566963;
+  --accent:#006e63; --code:#f4f6f8; --line:#d2dfdc;
+  --string:#386329; --keyword:#803e8c; --value:#21588b;
+}
+:root[data-theme=light] article a { text-decoration:underline; text-underline-offset:3px }
+:root[data-theme=light] :is(#themes>div,dialog) { box-shadow:0 8px 28px #133d361a }
 body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif }
 a,button,summary { color:inherit; cursor:pointer; text-decoration:none }
 button,input { font:inherit; background:none; border:0; color:inherit }
@@ -51,7 +59,8 @@ header { display:flex; align-items:center; justify-content:space-between; positi
 #themes button { width:112px; display:flex; gap:10px; padding:0 12px }
 #themes button:before { content:""; width:13px; height:13px; background:#48addb; border-radius:50% }
 #themes [data-color=brown]:before { background:#c4956a }
-:root:not([data-theme=brown]) [data-color=blue],:root[data-theme=brown] [data-color=brown] { color:var(--accent); background:var(--bg) }
+#themes [data-color=light]:before { background:white; box-shadow:inset 0 0 0 2px #006e63 }
+#themes button[aria-pressed=true] { color:var(--accent); background:var(--bg); font-weight:600 }
 main { width:min(850px,82%); margin:0 auto; padding:60px 0 90px; font-size:17px; line-height:1.85; overflow-wrap:anywhere }
 h1,h2,h3 { line-height:1.45; scroll-margin-top:85px }
 h1 { font-size:1.8em; margin:0 0 14px }
