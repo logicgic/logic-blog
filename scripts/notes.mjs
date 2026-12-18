@@ -48,7 +48,10 @@ export async function renderNote(input, destination, publishing = false) {
     const ref = decodeURIComponent(raw).replaceAll('\\', '/')
     if (!imageType.test(ref)) throw Error('仅支持本地 PNG、JPEG、WebP、GIF、AVIF 图片')
     const adjacent = posix.join(posix.dirname(relative), ref)
-    const path = [adjacent, ref, 'attachments/' + ref].find(p => existsSync(join(vault, p)))
+    const candidates = ref.includes('/')
+      ? (ref.startsWith('image/') ? [ref] : [adjacent, ref, 'attachments/' + ref])
+      : ['image/' + ref, adjacent, ref, 'attachments/' + ref]
+    const path = candidates.find(p => existsSync(join(vault, p)))
     if (!path) throw Error('找不到图片 ' + ref)
     const filename = 'image-' + (files.size + 1) + extname(ref).toLowerCase()
     files.set(filename, path)
@@ -85,7 +88,7 @@ export async function preparePreview() {
   await cp('content', preview, { recursive:true })
   if (!existsSync(vault)) return
   for await (const file of glob(['*.md', '*/*.md'], { cwd:vault })) {
-    if (/^attachments[\\/]/.test(file)) continue
+    if (/^(?:image|attachments)[\\/]/i.test(file)) continue
     try { await renderNote(file, preview) }
     catch (error) { console.warn(file, error.message) }
   }
