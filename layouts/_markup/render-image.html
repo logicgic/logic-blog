@@ -1,3 +1,7 @@
 {{- $src := .Destination -}}
-{{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ end -}}
+{{- if hasPrefix $src "/images/" -}}
+  {{- $src = strings.TrimPrefix "/" $src | relURL -}}
+{{- else -}}
+  {{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ end -}}
+{{- end -}}
 <img src="{{ $src }}" alt="{{ .Text | plainify }}"{{ with .Title }} title="{{ . }}"{{ end }}>

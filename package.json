@@ -6,8 +6,7 @@
   },
   "scripts": {
     "dev": "node scripts/site.mjs dev",
-    "setup:obsidian": "node scripts/setup.mjs",
-    "post": "node scripts/publish.mjs",
+    "verify": "node scripts/verify.mjs",
     "build": "node scripts/site.mjs build",
     "preview": "node scripts/site.mjs preview"
   },

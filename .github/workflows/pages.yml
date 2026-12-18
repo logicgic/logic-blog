@@ -1,8 +1,11 @@
-name: Deploy Hugo to Pages
+name: Publish Pages CMS articles
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'writing/**'
   workflow_dispatch:
 
 permissions:
@@ -25,12 +28,12 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
-      - name: Build articles and refresh Pagefind
+      - name: Build Hugo and Pagefind from published content
         run: npm run build
         env:
           HUGO_BASEURL: ${{ steps.pages.outputs.base_url }}/
-      - name: Verify published articles before deployment
-        run: node scripts/verify.mjs
+      - name: Verify CMS settings, articles and search index
+        run: npm run verify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

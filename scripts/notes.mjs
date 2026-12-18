@@ -18,7 +18,7 @@ async function localFile(path) {
   return current
 }
 
-export async function renderNote(input, destination, publishing = false) {
+async function renderNote(input, destination) {
   const relative = input.replaceAll('\\', '/')
   if (!/^(?:[^/]+\/)?[^/]+\.md$/i.test(relative)) throw Error('请选择 writing 下的 分类/文章.md 或 文章.md')
   const source = await localFile(relative)
@@ -27,9 +27,6 @@ export async function renderNote(input, destination, publishing = false) {
   if (text.startsWith('---\n') && !header) throw Error('请补全 YAML 属性')
   const meta = header?.index === 0 ? parse(header[1]) || {} : {}
   let body = header?.index === 0 ? text.slice(header[0].length) : text
-  if (publishing && (meta.publish !== true || (meta.draft !== undefined && meta.draft !== false)))
-    throw Error('发布要求 publish: true，且 draft 必须为 false 或省略')
-  if (publishing && /%%|<!--/.test(body)) throw Error('正文包含隐藏注释，请先移除后再公开')
   const name = basename(relative, extname(relative))
   const category = relative.includes('/') ? relative.split('/')[0] : '随笔'
   const folder = slug(category), id = slug(name)
@@ -40,8 +37,7 @@ export async function renderNote(input, destination, publishing = false) {
   const index = join(section, '_index.md')
   const title = String(meta.title || name).trim()
   const date = meta.date || (await stat(source)).birthtime.toISOString()
-  if (!Number.isFinite(Date.parse(date)) || (publishing && Date.parse(date) > Date.now()))
-    throw Error('请检查文章日期，暂不支持未来时间发布')
+  if (!Number.isFinite(Date.parse(date))) throw Error('请检查文章日期')
   const files = new Map()
   const image = (raw, alt) => {
     if (/^https?:\/\//i.test(raw)) return '![' + alt + '](' + raw + ')'
@@ -50,7 +46,7 @@ export async function renderNote(input, destination, publishing = false) {
     const adjacent = posix.join(posix.dirname(relative), ref)
     const candidates = ref.includes('/')
       ? (ref.startsWith('image/') ? [ref] : [adjacent, ref, 'attachments/' + ref])
-      : ['image/' + ref, adjacent, ref, 'attachments/' + ref]
+      : [posix.join(posix.dirname(relative), 'image', ref), 'image/' + ref, adjacent, ref, 'attachments/' + ref]
     const path = candidates.find(p => existsSync(join(vault, p)))
     if (!path) throw Error('找不到图片 ' + ref)
     const filename = 'image-' + (files.size + 1) + extname(ref).toLowerCase()
@@ -78,7 +74,7 @@ export async function renderNote(input, destination, publishing = false) {
   if (!existsSync(index)) await writeFile(index, '---\n' + stringify({title:category}) + '---\n')
   for (const [filename, path] of files)
     await cp(await localFile(path), join(bundle, filename))
-  const front = stringify({obsidian:true, title, date, draft:!publishing})
+  const front = stringify({obsidian:true, title, date, draft:true})
   await writeFile(page, '---\n' + front + '---\n' + body)
   return { title, bundle, index }
 }

@@ -1,0 +1,39 @@
+media:
+  input: static/images
+  output: /images
+  extensions: [png, jpg, jpeg, webp, gif, avif]
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: content/posts
+    exclude: [_index.md]
+    subfolders: true
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: draft
+        label: 草稿（仅隐藏网页，源码公开）
+        type: boolean
+        default: true
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+    view:
+      layout: tree
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
