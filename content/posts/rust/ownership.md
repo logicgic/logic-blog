@@ -34,20 +34,6 @@ C语言让开发者显式地分配和释放内存，python和java这一类的语
 
 第一部分由`String:from`完成：当调用 `String::from` 时，它的实现 (*implementation*) 请求其所需的内存。这在编程语言中是非常通用的。
 
-在rust中，所有变量都有作用域，Rust 采取了一个不同的策略：内存在拥有它的变量离开作用域后就被自动释放。
-
-```rust
-    {
-        let s = String::from("hello"); // 从此处起，s 是有效的
-
-        // 使用 s
-    }                                  // 此作用域已结束，
-                                       // s 不再有效
-
-```
-
-当变量离开作用域，Rust 为我们调用一个特殊的函数。这个函数叫做 [`drop`](https://doc.rust-lang.org/std/ops/trait.Drop.html#tymethod.drop)，Rust 在结尾的 `}` 处自动调用 `drop`。
-
 对于String类型，我们复制一个该类型的变量给另一个该类型的变量，我们实际复制的是这个变量存储在栈中的指针、长度和容量，并没有复制指针指向的堆上数据。
 比如：
 
