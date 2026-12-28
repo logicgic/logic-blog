@@ -26,9 +26,24 @@ try {
 <aside id="sidebar" aria-label="博客目录">
   <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "icon.html" "book" }}{{ site.Title }}</a>
   <nav class="post-list" aria-label="文章列表">
-    {{ range $posts }}
-      {{ $active := eq .RelPermalink $current.RelPermalink }}
-      <a class="entry" href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Title }}</a>
+    {{ range sort ($posts.GroupBy "Parent") "Key.Weight" }}
+      {{ $root := eq .Key.RelPermalink ("posts/" | relURL) }}
+      {{ if $root }}
+        {{ range .Pages.ByWeight }}
+          {{ $active := eq .RelPermalink $current.RelPermalink }}
+          <a class="entry" href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Title }}</a>
+        {{ end }}
+      {{ else }}
+        {{ $hasActive := false }}
+        {{ range .Pages }}{{ if eq .RelPermalink $current.RelPermalink }}{{ $hasActive = true }}{{ end }}{{ end }}
+        <details class="group"{{ if $hasActive }} open{{ end }}>
+          <summary>{{ .Key.Title }}</summary>
+          {{ range .Pages.ByWeight }}
+            {{ $active := eq .RelPermalink $current.RelPermalink }}
+            <a class="entry" href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Title }}</a>
+          {{ end }}
+        </details>
+      {{ end }}
     {{ end }}
   </nav>
 </aside>
