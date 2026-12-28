@@ -36,15 +36,9 @@ a:hover,button:hover,summary:hover,[aria-current],article a,.brand svg { color:v
 body:not(.open) :is(#sidebar,#split) { display:none }
 .brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:600; margin-bottom:26px }
 .brand svg { width:24px; height:24px }
-.group { margin:10px 0; font-size:15px }
-.group>summary,#sidebar>.entry>a { font-size:16px; font-weight:600; padding:5px 0 }
-.entry { position:relative; overflow-wrap:anywhere }
-.group>.entry { margin-left:17px }
-.entry>a { display:block; padding:7px 0 }
-.entry>a[aria-current] { font-weight:600 }
-#TableOfContents { margin:2px 0 14px 13px; border-left:3px solid var(--accent); font-size:14px }
-#TableOfContents ul { padding-left:15px; list-style:none; margin:0 }
-#TableOfContents a { display:block; padding:4px 0 }
+.post-list { display:grid; gap:5px; margin-top:10px }
+.entry { display:block; padding:7px 0; overflow-wrap:anywhere; font-size:16px; font-weight:600 }
+.entry[aria-current] { color:var(--accent) }
 #split { position:fixed; left:calc(var(--side) - 4px); inset-block:0; width:12px; cursor:col-resize; z-index:5; touch-action:none }
 #split:after { content:""; position:absolute; left:5px; top:48%; height:22px; width:6px; background:radial-gradient(var(--muted) 1px,transparent 1.2px) 0 0/3px 4px }
 #split:hover { background:var(--line) }

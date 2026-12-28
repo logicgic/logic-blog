@@ -1,6 +1,7 @@
 ---
 title: 第一篇博客
 date: 2026-12-18T21:19:43+08:00
+weight: 10
 draft: false
 ---
 

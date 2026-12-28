@@ -1,6 +1,7 @@
 ---
 title: rust中的引用
 date: 2026-12-28
+weight: 30
 draft: false
 ---
 ### 引用是什么？

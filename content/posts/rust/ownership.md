@@ -1,6 +1,7 @@
 ---
 title: 所有权
 date: 2026-12-18T21:49:49+08:00
+weight: 20
 draft: false
 ---
 所有权是 Rust 最独特的特性，也是对语言其余部分影响最深的特性之一。它使 Rust 无需垃圾回收器（garbage collector）也能提供内存安全保证，因此理解所有权在 Rust 中是如何工作的非常重要。 （[认识所有权 - Rust 程序设计语言 简体中文版](https://kaisery.github.io/trpl-zh-cn/ch04-00-understanding-ownership.html)）

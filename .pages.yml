@@ -20,6 +20,12 @@ content:
         label: 发布日期
         type: date
         required: true
+      - name: weight
+        label: 阅读顺序
+        type: number
+        required: true
+        default: 100
+        description: 数字越小越靠前，上一篇和下一篇也按照这个顺序生成
       - name: draft
         label: 草稿（仅隐藏网页，源码公开）
         type: boolean
@@ -31,9 +37,9 @@ content:
           preserve: [hugo-shortcodes]
     view:
       layout: tree
-      fields: [title, date, draft]
+      fields: [title, date, weight, draft]
       primary: title
-      sort: [date, title]
+      sort: [weight, date, title]
       default:
-        sort: date
-        order: desc
+        sort: weight
+        order: asc

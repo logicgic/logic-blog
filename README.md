@@ -14,6 +14,6 @@
 
 使用 Node.js 24，在项目根目录运行 npm ci，再执行 npm run dev。访问 http://localhost:1313/ 查看本地草稿。保存后浏览器自动刷新。运行 npm run preview 可在 http://localhost:4173/ 预览生产内容。网页编辑后使用 git pull --ff-only 更新本地副本。
 
-## 目录
+## 目录与文章顺序
 
-文章位于 content/posts。已有分类用 _index.md 的 title 和 weight 控制名称和排序。新分类若需独立显示，可在对应文件夹添加 _index.md。分类内按日期倒序，文章内二、三级标题生成小节。
+文章位于 content/posts。网站侧栏只列出文章标题，不显示文件夹名称和文章内部的小标题。每篇文章的 `weight` 控制阅读顺序，数字越小越靠前，侧栏和上一篇/下一篇使用同一顺序。通过 Pages CMS 新建文章时填写「阅读顺序」即可调整位置，建议使用 10、20、30 这样的间隔，方便以后插入文章。
