@@ -84,19 +84,19 @@ try {
   </article>
   <nav class="pager">
     {{ if gt (len $currentGroup) 1 }}
-      {{ if ge $currentIndex 1 }}{{ with index $currentGroup (sub $currentIndex 1) }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ end }}
-      {{ if lt (add $currentIndex 1) (len $currentGroup) }}{{ with index $currentGroup (add $currentIndex 1) }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}{{ end }}
+      {{ if ge $currentIndex 1 }}{{ with index $currentGroup (sub $currentIndex 1) }}<a class="pager-prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ end }}
+      {{ if lt (add $currentIndex 1) (len $currentGroup) }}{{ with index $currentGroup (add $currentIndex 1) }}<a class="pager-next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}{{ end }}
     {{ else }}
       {{ if ge $groupIndex 1 }}
         {{ with index $groups (sub $groupIndex 1) }}
           {{ $previousGroup := .Pages.ByWeight }}
-          {{ with index $previousGroup (sub (len $previousGroup) 1) }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+          {{ with index $previousGroup (sub (len $previousGroup) 1) }}<a class="pager-prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
         {{ end }}
       {{ end }}
       {{ if lt (add $groupIndex 1) (len $groups) }}
         {{ with index $groups (add $groupIndex 1) }}
           {{ $nextGroup := .Pages.ByWeight }}
-          {{ with index $nextGroup 0 }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+          {{ with index $nextGroup 0 }}<a class="pager-next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
         {{ end }}
       {{ end }}
     {{ end }}

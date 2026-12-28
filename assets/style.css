@@ -81,7 +81,9 @@ pre { overflow:auto; padding:15px 58px 15px 16px; font-size:15px; line-height:1.
 .chroma :is(.s,.s1,.s2,.sb,.se,.si,.sx,.sa) { color:var(--string) }
 .chroma :is(.mi,.mf,.m,.nf,.nb,.nv,.kt,.nc) { color:var(--value) }
 .chroma :is(.c,.c1,.cm,.cp) { color:var(--muted); font-style:italic }
-.pager { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px; margin-top:52px; color:var(--accent); font-size:15px; gap:20px }
+.pager { display:flex; border-top:1px solid var(--line); padding-top:22px; margin-top:52px; color:var(--accent); font-size:15px; gap:20px }
+.pager-prev { margin-right:auto }
+.pager-next { margin-left:auto; text-align:right }
 .pager:empty { display:none }
 dialog { margin:12vh auto 0; padding:18px; width:min(640px,92vw); max-height:74dvh }
 dialog::backdrop,#shade { background:#0008 }
